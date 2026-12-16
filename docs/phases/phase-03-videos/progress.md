@@ -1,12 +1,12 @@
 # phase-03-videos — Progress
 
-**Status:** pending
-**SIs:** 0/8 completed
+**Status:** in_progress
+**SIs:** 1/8 completed
 
 ### SI-03.1 — Dependencies, Configuration Namespaces, and Docker Infrastructure
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 7/7 passing (env.validation.integration-spec.ts)
+- **Observations:** Switched MinIO images to Chainguard (`cgr.dev/chainguard/minio:latest` and `cgr.dev/chainguard/minio-client:latest`) because upstream `minio/minio` on Docker Hub returns pull access denied; healthcheck and `minio-init` bucket creation verified cleanly.
 
 ### SI-03.2 — Video Entity, Status Enum, Slug Utility, Domain Exceptions, and Migration
 - **Status:** pending
