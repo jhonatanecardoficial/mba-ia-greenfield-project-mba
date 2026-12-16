@@ -124,11 +124,7 @@ describe('DomainExceptionFilter', () => {
       'VIDEO_UNSUPPORTED_MEDIA_TYPE',
     ],
     [new UploadSessionNotFoundException(), 404, 'UPLOAD_SESSION_NOT_FOUND'],
-    [
-      new UploadInvalidPartNumberException(),
-      400,
-      'UPLOAD_INVALID_PART_NUMBER',
-    ],
+    [new UploadInvalidPartNumberException(), 400, 'UPLOAD_INVALID_PART_NUMBER'],
     [new UploadCompletionFailedException(), 400, 'UPLOAD_COMPLETION_FAILED'],
     [new StorageOperationFailedException(), 502, 'STORAGE_OPERATION_FAILED'],
     [new InvalidRangeException(), 416, 'INVALID_RANGE'],

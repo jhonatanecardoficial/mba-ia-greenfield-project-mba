@@ -70,7 +70,10 @@ export class VideosUploadService {
       throw new VideoUnsupportedMediaTypeException(dto.mimeType);
     }
 
-    if (dto.fileSizeBytes <= 0 || dto.fileSizeBytes > this.storageCfg.maxFileSizeBytes) {
+    if (
+      dto.fileSizeBytes <= 0 ||
+      dto.fileSizeBytes > this.storageCfg.maxFileSizeBytes
+    ) {
       throw new VideoFileTooLargeException();
     }
 
@@ -126,7 +129,10 @@ export class VideosUploadService {
     }
 
     const partSizeBytes = this.storageCfg.uploadPartSizeBytes;
-    const totalParts = Math.max(1, Math.ceil(dto.fileSizeBytes / partSizeBytes));
+    const totalParts = Math.max(
+      1,
+      Math.ceil(dto.fileSizeBytes / partSizeBytes),
+    );
 
     return {
       videoId: saved.id,

@@ -79,7 +79,9 @@ describe('StorageService (unit)', () => {
 
     jest
       .spyOn(internalClient, 'send')
-      .mockRejectedValueOnce(Object.assign(new Error(), { name: 'NoSuchUpload' }));
+      .mockRejectedValueOnce(
+        Object.assign(new Error(), { name: 'NoSuchUpload' }),
+      );
     await expect(
       service.completeMultipartUpload('k', 'missing-up', [
         { partNumber: 1, eTag: '"e1"' },
@@ -88,21 +90,21 @@ describe('StorageService (unit)', () => {
 
     jest
       .spyOn(internalClient, 'send')
-      .mockRejectedValueOnce(Object.assign(new Error(), { name: 'InvalidPart' }));
+      .mockRejectedValueOnce(
+        Object.assign(new Error(), { name: 'InvalidPart' }),
+      );
     await expect(
       service.completeMultipartUpload('k', 'up', [
         { partNumber: 1, eTag: '"bad"' },
       ]),
     ).rejects.toThrow(UploadCompletionFailedException);
 
-    jest
-      .spyOn(internalClient, 'send')
-      .mockRejectedValueOnce(
-        Object.assign(new Error(), {
-          name: 'NotFound',
-          $metadata: { httpStatusCode: 404 },
-        }),
-      );
+    jest.spyOn(internalClient, 'send').mockRejectedValueOnce(
+      Object.assign(new Error(), {
+        name: 'NotFound',
+        $metadata: { httpStatusCode: 404 },
+      }),
+    );
     await expect(service.headObject('missing')).rejects.toThrow(
       VideoNotFoundException,
     );

@@ -21,7 +21,10 @@ describe('FfmpegService (unit)', () => {
         _cmd: string,
         _args: string[],
         _opts: unknown,
-        cb: (err: Error | null, res: { stdout: string; stderr: string }) => void,
+        cb: (
+          err: Error | null,
+          res: { stdout: string; stderr: string },
+        ) => void,
       ) => {
         cb(null, {
           stdout: JSON.stringify({
@@ -70,7 +73,10 @@ describe('FfmpegService (unit)', () => {
         _cmd: string,
         _args: string[],
         _opts: unknown,
-        cb: (err: Error | null, res: { stdout: string; stderr: string }) => void,
+        cb: (
+          err: Error | null,
+          res: { stdout: string; stderr: string },
+        ) => void,
       ) => {
         cb(null, {
           stdout: JSON.stringify({
@@ -95,7 +101,10 @@ describe('FfmpegService (unit)', () => {
           _cmd: string,
           _args: string[],
           _opts: unknown,
-          cb: (err: Error | null, res: { stdout: Buffer; stderr: Buffer }) => void,
+          cb: (
+            err: Error | null,
+            res: { stdout: Buffer; stderr: Buffer },
+          ) => void,
         ) => {
           cb(null, { stdout: Buffer.alloc(0), stderr: Buffer.alloc(0) });
         },
@@ -105,7 +114,10 @@ describe('FfmpegService (unit)', () => {
           _cmd: string,
           args: string[],
           _opts: unknown,
-          cb: (err: Error | null, res: { stdout: Buffer; stderr: Buffer }) => void,
+          cb: (
+            err: Error | null,
+            res: { stdout: Buffer; stderr: Buffer },
+          ) => void,
         ) => {
           expect(args).toContain('0.00');
           cb(null, { stdout: jpegBytes, stderr: Buffer.alloc(0) });

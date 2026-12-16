@@ -8,7 +8,9 @@ describe('generateVideoSlug', () => {
 
   it('generates unique slugs across a large batch', () => {
     const sampleSize = 500;
-    const slugs = new Set(Array.from({ length: sampleSize }, generateVideoSlug));
+    const slugs = new Set(
+      Array.from({ length: sampleSize }, generateVideoSlug),
+    );
     expect(slugs.size).toBe(sampleSize);
   });
 });
