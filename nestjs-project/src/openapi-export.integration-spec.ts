@@ -128,4 +128,47 @@ describe('exportSpec (integration)', () => {
       }
     }
   });
+
+  it('protected video endpoints include access-token security requirement', () => {
+    const paths = document.paths as Record<
+      string,
+      Record<string, Record<string, unknown>>
+    >;
+    const protectedVideoPaths = [
+      { path: '/videos/uploads/initiate', method: 'post' },
+      { path: '/videos/{id}/uploads/part-url', method: 'post' },
+      { path: '/videos/{id}/uploads/complete', method: 'post' },
+      { path: '/videos/{id}/uploads/abort', method: 'post' },
+      { path: '/videos/{id}/retry-processing', method: 'post' },
+      { path: '/videos/my', method: 'get' },
+      { path: '/videos/{id}/status', method: 'get' },
+    ];
+
+    for (const { path, method } of protectedVideoPaths) {
+      const operation = paths[path]?.[method];
+      expect(operation).toBeDefined();
+      const security = operation?.security as Array<Record<string, unknown>>;
+      expect(security).toBeDefined();
+      expect(security.some((req) => 'access-token' in req)).toBe(true);
+    }
+  });
+
+  it('all video endpoints have a non-empty summary', () => {
+    const paths = document.paths as Record<
+      string,
+      Record<string, Record<string, unknown>>
+    >;
+    const videoPaths = Object.entries(paths).filter(([p]) =>
+      p.startsWith('/videos'),
+    );
+
+    expect(videoPaths.length).toBe(11);
+
+    for (const [, methods] of videoPaths) {
+      for (const operation of Object.values(methods)) {
+        expect(typeof operation.summary).toBe('string');
+        expect((operation.summary as string).length).toBeGreaterThan(0);
+      }
+    }
+  });
 });

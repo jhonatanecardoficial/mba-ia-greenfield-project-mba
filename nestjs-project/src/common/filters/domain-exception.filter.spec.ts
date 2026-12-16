@@ -7,6 +7,18 @@ import {
   InvalidTokenException,
   TokenExpiredException,
   TokenReuseDetectedException,
+  VideoNotFoundException,
+  VideoAccessDeniedException,
+  VideoInvalidStatusException,
+  VideoNotReadyException,
+  VideoThumbnailNotFoundException,
+  VideoFileTooLargeException,
+  VideoUnsupportedMediaTypeException,
+  UploadSessionNotFoundException,
+  UploadInvalidPartNumberException,
+  UploadCompletionFailedException,
+  StorageOperationFailedException,
+  InvalidRangeException,
 } from '../exceptions/domain.exception';
 
 describe('DomainExceptionFilter', () => {
@@ -98,4 +110,35 @@ describe('DomainExceptionFilter', () => {
       message: expect.any(String),
     });
   });
+
+  it.each([
+    [new VideoNotFoundException(), 404, 'VIDEO_NOT_FOUND'],
+    [new VideoAccessDeniedException(), 403, 'VIDEO_ACCESS_DENIED'],
+    [new VideoInvalidStatusException(), 409, 'VIDEO_INVALID_STATUS'],
+    [new VideoNotReadyException(), 409, 'VIDEO_NOT_READY'],
+    [new VideoThumbnailNotFoundException(), 404, 'VIDEO_THUMBNAIL_NOT_FOUND'],
+    [new VideoFileTooLargeException(), 400, 'VIDEO_FILE_TOO_LARGE'],
+    [
+      new VideoUnsupportedMediaTypeException('text/plain'),
+      415,
+      'VIDEO_UNSUPPORTED_MEDIA_TYPE',
+    ],
+    [new UploadSessionNotFoundException(), 404, 'UPLOAD_SESSION_NOT_FOUND'],
+    [new UploadInvalidPartNumberException(), 400, 'UPLOAD_INVALID_PART_NUMBER'],
+    [new UploadCompletionFailedException(), 400, 'UPLOAD_COMPLETION_FAILED'],
+    [new StorageOperationFailedException(), 502, 'STORAGE_OPERATION_FAILED'],
+    [new InvalidRangeException(), 416, 'INVALID_RANGE'],
+  ])(
+    'maps %p to HTTP %i with code %s',
+    (exception, expectedStatus, expectedCode) => {
+      filter.catch(exception, mockHost);
+
+      expect(mockStatus).toHaveBeenCalledWith(expectedStatus);
+      expect(mockJson).toHaveBeenCalledWith({
+        statusCode: expectedStatus,
+        error: expectedCode,
+        message: expect.any(String),
+      });
+    },
+  );
 });
