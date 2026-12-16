@@ -1,7 +1,7 @@
 # phase-03-videos — Progress
 
 **Status:** in_progress
-**SIs:** 4/8 completed
+**SIs:** 5/8 completed
 
 ### SI-03.1 — Dependencies, Configuration Namespaces, and Docker Infrastructure
 - **Status:** completed
@@ -24,9 +24,9 @@
 - **Observations:** Pinned `@nestjs/bullmq@^11.0.0` and `bullmq@^5.0.0` for CommonJS Jest compatibility (`@nestjs/bullmq@12` is ESM-only). Live `video-worker` Compose container verified connecting to Postgres, Redis, and MinIO and processing jobs cleanly.
 
 ### SI-03.5 — Multipart Upload Lifecycle & Draft Pre-Registration
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 8/8 passing (videos-upload.service.spec.ts: 6, videos-upload.service.integration-spec.ts: 2)
+- **Observations:** Verified direct-to-MinIO presigned multipart PUT, automatic `draft` DB pre-registration, 10 GiB limit enforcement, `HeadObject` size verification, abort cleanup, and live worker trigger.
 
 ### SI-03.6 — Video Queries, RFC 9110 Byte-Range Streaming, Download, and Thumbnail Delivery
 - **Status:** pending
