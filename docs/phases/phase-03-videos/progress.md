@@ -1,7 +1,7 @@
 # phase-03-videos — Progress
 
 **Status:** in_progress
-**SIs:** 2/8 completed
+**SIs:** 3/8 completed
 
 ### SI-03.1 — Dependencies, Configuration Namespaces, and Docker Infrastructure
 - **Status:** completed
@@ -14,9 +14,9 @@
 - **Observations:** `CreateVideos1797300000000` migration verified bidirectional apply and revert cleanly; `cleanAllTables` updated to clear `videos` first.
 
 ### SI-03.3 — S3-Compatible Storage Module and Presigned Multipart Service
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 6/6 passing (storage.service.spec.ts: 4, storage.service.integration-spec.ts: 2)
+- **Observations:** Verified real presigned multipart PUT, `headObject`, byte-range `getObjectStream`, `putObjectBuffer`, and `deleteObject` against live MinIO with dual S3Client separation.
 
 ### SI-03.4 — BullMQ Processing Queue, FFmpeg Media Service, and Video Worker Container
 - **Status:** pending
