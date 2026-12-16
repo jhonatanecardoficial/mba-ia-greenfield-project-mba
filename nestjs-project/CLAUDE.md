@@ -32,8 +32,12 @@ docker compose exec nestjs-api npm run start:dev
 ```
 
 Services:
-- `nestjs-api` — NestJS API, port `3000`
-- `db` — PostgreSQL 17, port `5432`, database `streamtube`, user/password `streamtube`
+- `nestjs-api` — NestJS API, port `3000` (host port configurable via `API_HOST_PORT` in `.env`)
+- `video-worker` — Standalone NestJS + FFmpeg BullMQ worker (`src/worker.main.ts`), consumes `video-processing` queue
+- `db` — PostgreSQL 17, port `5432`, database `streamtube`, user/password `streamtube` (host port configurable via `DB_HOST_PORT`)
+- `mailpit` — SMTP (`1025`) & Web UI (`8025`)
+- `redis` — Redis 7 (`redis:7-alpine`), port `6379`, BullMQ backing store
+- `minio` & `minio-init` — S3-compatible object storage (`9000` API / `9001` console), auto-creates bucket `streamtube-videos`
 
 All verification and teardown commands run on the **host machine**:
 
@@ -146,8 +150,25 @@ Whenever possible, prefer storing only the bare address in `.env` and composing 
 
 NestJS with standard module structure. Source lives in `src/`, compiled output in `dist/`.
 
-- Each domain feature gets its own module (e.g., `UsersModule`, `VideosModule`) registered in `AppModule`
+- Each domain feature gets its own module (e.g., `UsersModule`, `ChannelsModule`, `StorageModule`, `VideosModule`) registered in `AppModule`
 - Controllers handle HTTP routing; Services hold business logic; both are scoped to their module
+
+## Videos Module & Worker (`src/videos/`, `src/storage/`, `src/worker.main.ts`)
+
+- **Worker commands:** `npm run start:worker:dev` (dev watch/ts-node entrypoint in `video-worker`) and `npm run start:worker:prod` (`node dist/worker.main`)
+- **Database table (`videos`):** Created by migration `1797300000000-CreateVideos.ts`, linked to `channels(id)` (`ON DELETE CASCADE`), status enum `draft | processing | ready | failed`, unique 11-char Base64url `slug`, `size_bytes`, `duration_seconds`, `metadata` JSONB, `processing_error`
+- **Upload & retry endpoints (JWT required):**
+  - `POST /videos/uploads/initiate` — pre-registers video as `draft` and creates S3 multipart upload session (up to 10 GiB)
+  - `POST /videos/:id/uploads/part-url` — generates presigned PUT URL for a multipart chunk (`partNumber` 1..10000)
+  - `POST /videos/:id/uploads/complete` — completes multipart upload, validates size via `HeadObject`, sets `processing`, enqueues `process-video`
+  - `POST /videos/:id/uploads/abort` — aborts draft multipart upload and removes draft record
+  - `POST /videos/:id/retry-processing` — re-enqueues a `failed` video for FFmpeg processing
+- **Query & delivery endpoints:**
+  - `GET /videos/my` & `GET /videos/:id/status` — authenticated owner listing and detailed status inspection
+  - `GET /videos/:slug` (`@Public()`, `ready` only) — public metadata and delivery URLs
+  - `GET /videos/:slug/stream` (`@Public()`, `@SkipThrottle()`, `ready` only) — RFC 9110 `206 Partial Content` / `416` HTTP Byte-Range streaming
+  - `GET /videos/:slug/download` (`@Public()`, `@SkipThrottle()`, `ready` only) — streaming file download (`Content-Disposition: attachment`)
+  - `GET /videos/:slug/thumbnail` (`@Public()`, `@SkipThrottle()`, `ready` only) — JPEG thumbnail extracted from video frame via FFmpeg
 
 ## Code Conventions
 
