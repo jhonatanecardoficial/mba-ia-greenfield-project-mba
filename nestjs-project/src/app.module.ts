@@ -1,3 +1,4 @@
+import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigType } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -44,6 +45,18 @@ import { envValidationSchema } from './config/env.validation';
       }),
     }),
     AuthModule,
+    BullModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [queueConfig.KEY],
+      useFactory: (qConfig: ConfigType<typeof queueConfig>) => ({
+        connection: {
+          host: qConfig.redisHost,
+          port: qConfig.redisPort,
+          password: qConfig.redisPassword,
+          maxRetriesPerRequest: null,
+        },
+      }),
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],

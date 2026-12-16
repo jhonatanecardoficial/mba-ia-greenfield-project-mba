@@ -1,7 +1,7 @@
 # phase-03-videos — Progress
 
 **Status:** in_progress
-**SIs:** 3/8 completed
+**SIs:** 4/8 completed
 
 ### SI-03.1 — Dependencies, Configuration Namespaces, and Docker Infrastructure
 - **Status:** completed
@@ -19,9 +19,9 @@
 - **Observations:** Verified real presigned multipart PUT, `headObject`, byte-range `getObjectStream`, `putObjectBuffer`, and `deleteObject` against live MinIO with dual S3Client separation.
 
 ### SI-03.4 — BullMQ Processing Queue, FFmpeg Media Service, and Video Worker Container
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 12/12 passing (ffmpeg.service.spec.ts: 3, video-processing.processor.spec.ts: 4, ffmpeg.service.integration-spec.ts: 2, video-processing.processor.integration-spec.ts: 3)
+- **Observations:** Pinned `@nestjs/bullmq@^11.0.0` and `bullmq@^5.0.0` for CommonJS Jest compatibility (`@nestjs/bullmq@12` is ESM-only). Live `video-worker` Compose container verified connecting to Postgres, Redis, and MinIO and processing jobs cleanly.
 
 ### SI-03.5 — Multipart Upload Lifecycle & Draft Pre-Registration
 - **Status:** pending
