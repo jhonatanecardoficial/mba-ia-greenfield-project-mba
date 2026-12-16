@@ -206,6 +206,15 @@ export class VideosUploadService {
       await this.storageService
         .deleteObject(video.storage_key)
         .catch(() => undefined);
+      await this.videoRepository.update(
+        { id: video.id, status: VideoStatus.DRAFT },
+        {
+          status: VideoStatus.FAILED,
+          upload_id: null,
+          processing_error:
+            'Uploaded file size exceeds the maximum limit of 10GB',
+        },
+      );
       throw new VideoFileTooLargeException();
     }
 

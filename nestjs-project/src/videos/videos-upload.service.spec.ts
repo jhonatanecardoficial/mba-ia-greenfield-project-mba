@@ -196,6 +196,13 @@ describe('VideosUploadService (unit)', () => {
     expect(storageService.deleteObject).toHaveBeenCalledWith(
       'videos/ch-1/v-1/source.mp4',
     );
+    expect(videoRepository.update).toHaveBeenCalledWith(
+      { id: 'v-1', status: VideoStatus.DRAFT },
+      expect.objectContaining({
+        status: VideoStatus.FAILED,
+        upload_id: null,
+      }),
+    );
     expect(producer.enqueueProcessing).not.toHaveBeenCalled();
   });
 });

@@ -34,8 +34,8 @@ Deliver the complete asynchronous video ingestion, processing, and delivery pipe
 - Update `nestjs-project/src/config/env.validation.ts` and `nestjs-project/.env.example` with all storage, queue, and video limits (`S3_ENDPOINT`, `S3_PUBLIC_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `S3_BUCKET`, `S3_PRESIGNED_EXPIRES_SECONDS`, `REDIS_HOST`, `REDIS_PORT`, `VIDEO_MAX_SIZE_BYTES`, `VIDEO_UPLOAD_PART_SIZE_BYTES`, `VIDEO_STREAM_CHUNK_BYTES`).
 - Update `nestjs-project/compose.yaml` to add:
   - `redis` (`image: redis:7-alpine`, `command: redis-server --appendonly yes`, healthcheck `redis-cli ping`, host port `"${REDIS_HOST_PORT:-6379}:6379"`).
-  - `minio` (`image: minio/minio:latest`, `command: server /data --console-address ":9001"`, healthcheck hitting `/minio/health/live`, host ports `"${MINIO_HOST_PORT:-9000}:9000"` and `"${MINIO_CONSOLE_HOST_PORT:-9001}:9001"`).
-  - `minio-init` (`image: minio/mc:latest`, depends on `minio: service_healthy`, idempotently runs `mc alias set` + `mc mb --ignore-existing` for `S3_BUCKET`).
+  - `minio` (`image: cgr.dev/chainguard/minio:latest`, `command: server /data --console-address ":9001"`, TCP healthcheck on port `9000`, host ports `"${MINIO_HOST_PORT:-9000}:9000"` and `"${MINIO_CONSOLE_HOST_PORT:-9001}:9001"`).
+  - `minio-init` (`image: cgr.dev/chainguard/minio-client:latest`, depends on `minio: service_healthy`, idempotently runs `mc --config-dir /tmp/mc mb --ignore-existing local/${S3_BUCKET:-streamtube-videos}`).
   - `video-worker` (builds `Dockerfile.worker`, depends on `db: service_healthy`, `redis: service_healthy`, `minio-init: service_completed_successfully`, shares `.env` and volume).
   - Update `nestjs-api` `depends_on` to wait for `redis: service_healthy` and `minio-init: service_completed_successfully`.
 - Update local `nestjs-project/.env` (untracked) with Docker-internal hosts (`S3_ENDPOINT=http://minio:9000`, `S3_PUBLIC_ENDPOINT=http://localhost:9000`, `REDIS_HOST=redis`, etc.).

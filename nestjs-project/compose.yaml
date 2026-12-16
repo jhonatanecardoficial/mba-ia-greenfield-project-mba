@@ -21,7 +21,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.worker
-    command: ["npm", "run", "start:worker:dev"]
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - "until [ -f node_modules/.bin/ts-node ] && [ -f .env ]; do echo 'Waiting for node_modules and .env...'; sleep 3; done; exec npm run start:worker:dev"
     volumes:
       - .:/home/node/app
     depends_on:

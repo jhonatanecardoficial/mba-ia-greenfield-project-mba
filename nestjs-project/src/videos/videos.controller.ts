@@ -47,7 +47,7 @@ export class VideosController {
   ) {}
 
   @Post('uploads/initiate')
-  @ApiBearerAuth()
+  @ApiBearerAuth('access-token')
   @ApiOperation({
     summary: 'Initiate a direct-to-storage multipart video upload',
     description:
@@ -67,7 +67,7 @@ export class VideosController {
   @Post(':id/uploads/part-url')
   @HttpCode(HttpStatus.OK)
   @Throttle({ default: { limit: 120, ttl: 60000 } })
-  @ApiBearerAuth()
+  @ApiBearerAuth('access-token')
   @ApiOperation({
     summary: 'Get a presigned PUT URL for an individual multipart chunk',
   })
@@ -87,7 +87,7 @@ export class VideosController {
 
   @Post(':id/uploads/complete')
   @HttpCode(HttpStatus.OK)
-  @ApiBearerAuth()
+  @ApiBearerAuth('access-token')
   @ApiOperation({
     summary: 'Complete a multipart upload and enqueue background processing',
   })
@@ -107,7 +107,7 @@ export class VideosController {
 
   @Post(':id/uploads/abort')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiBearerAuth()
+  @ApiBearerAuth('access-token')
   @ApiOperation({
     summary: 'Abort an active draft upload and clean up storage',
   })
@@ -125,7 +125,7 @@ export class VideosController {
 
   @Post(':id/retry-processing')
   @HttpCode(HttpStatus.ACCEPTED)
-  @ApiBearerAuth()
+  @ApiBearerAuth('access-token')
   @ApiOperation({
     summary: 'Retry background FFmpeg processing for a failed video',
   })
@@ -143,7 +143,7 @@ export class VideosController {
 
   // Declared before parameterized :slug route to avoid collision
   @Get('my')
-  @ApiBearerAuth()
+  @ApiBearerAuth('access-token')
   @ApiOperation({
     summary: 'List all videos owned by the authenticated user channel',
   })
@@ -154,7 +154,7 @@ export class VideosController {
   }
 
   @Get(':id/status')
-  @ApiBearerAuth()
+  @ApiBearerAuth('access-token')
   @ApiOperation({
     summary: 'Inspect detailed processing status of an owned video',
   })

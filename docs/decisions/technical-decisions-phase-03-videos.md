@@ -281,7 +281,7 @@ _Subprojects in scope:_
 | `bullmq` | `^5.x` | Redis-backed distributed job queue engine (`Queue`, `Job`, `UnrecoverableError`) | `nestjs-api`, `video-worker` |
 | _System binary:_ `ffmpeg` (includes `ffprobe`) | distro pkg (Debian bookworm) | Frame thumbnail capture & media metadata extraction | `Dockerfile.worker`, `Dockerfile.dev` |
 | _Docker image:_ `redis:7-alpine` | `7-alpine` | Persistent message broker / BullMQ backing store | `compose.yaml` (`redis`) |
-| _Docker image:_ `minio/minio` (+ `minio/mc` init) | `latest` | Local S3-compatible object storage & automated bucket creation | `compose.yaml` (`minio`, `minio-init`) |
+| _Docker image:_ `cgr.dev/chainguard/minio` (+ `cgr.dev/chainguard/minio-client` init) | `latest` | Local S3-compatible object storage & automated bucket creation (replaces Docker Hub `minio/minio` due to pull access restriction) | `compose.yaml` (`minio`, `minio-init`) |
 
 ---
 
