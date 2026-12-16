@@ -5,6 +5,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
+import { StorageModule } from './storage/storage.module';
+import { VideosModule } from './videos/videos.module';
 import appConfig from './config/app.config';
 import authConfig from './config/auth.config';
 import databaseConfig from './config/database.config';
@@ -45,6 +47,8 @@ import { envValidationSchema } from './config/env.validation';
       }),
     }),
     AuthModule,
+    StorageModule,
+    VideosModule,
     BullModule.forRootAsync({
       imports: [ConfigModule],
       inject: [queueConfig.KEY],

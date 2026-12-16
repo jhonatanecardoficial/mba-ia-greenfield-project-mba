@@ -134,7 +134,7 @@ export class StorageOperationFailedException extends DomainException {
 }
 
 export class InvalidRangeException extends DomainException {
-  constructor() {
+  constructor(public readonly totalSize?: number) {
     super('INVALID_RANGE', 416, 'Requested byte range is not satisfiable');
   }
 }

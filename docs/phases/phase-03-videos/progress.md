@@ -1,7 +1,7 @@
 # phase-03-videos — Progress
 
 **Status:** in_progress
-**SIs:** 5/8 completed
+**SIs:** 6/8 completed
 
 ### SI-03.1 — Dependencies, Configuration Namespaces, and Docker Infrastructure
 - **Status:** completed
@@ -29,9 +29,9 @@
 - **Observations:** Verified direct-to-MinIO presigned multipart PUT, automatic `draft` DB pre-registration, 10 GiB limit enforcement, `HeadObject` size verification, abort cleanup, and live worker trigger.
 
 ### SI-03.6 — Video Queries, RFC 9110 Byte-Range Streaming, Download, and Thumbnail Delivery
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 37/37 passing (range-parser.util.spec.ts: 11, videos.service.spec.ts: 3, videos.controller.spec.ts: 4, videos.module.spec.ts: 1, domain-exception.filter.spec.ts: 18)
+- **Observations:** Declared `GET /videos/my` before `GET /videos/:slug`, `@Public()` + `@SkipThrottle()` scoped strictly to public ready-video delivery routes, shared `pipeStorageStream` helper destroys upstream S3 streams on `close`, and `DomainExceptionFilter` sets `Content-Range: bytes */<total>` on 416 responses.
 
 ### SI-03.7 — Full Real-Infrastructure Video E2E Suite & OpenAPI Verification
 - **Status:** pending
