@@ -1,7 +1,7 @@
 # phase-03-videos — Progress
 
 **Status:** in_progress
-**SIs:** 1/8 completed
+**SIs:** 2/8 completed
 
 ### SI-03.1 — Dependencies, Configuration Namespaces, and Docker Infrastructure
 - **Status:** completed
@@ -9,9 +9,9 @@
 - **Observations:** Switched MinIO images to Chainguard (`cgr.dev/chainguard/minio:latest` and `cgr.dev/chainguard/minio-client:latest`) because upstream `minio/minio` on Docker Hub returns pull access denied; healthcheck and `minio-init` bucket creation verified cleanly.
 
 ### SI-03.2 — Video Entity, Status Enum, Slug Utility, Domain Exceptions, and Migration
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 25/25 passing (slug.util.spec.ts: 2, domain-exception.filter.spec.ts: 18, migrations.integration-spec.ts: 2, video.entity.integration-spec.ts: 3)
+- **Observations:** `CreateVideos1797300000000` migration verified bidirectional apply and revert cleanly; `cleanAllTables` updated to clear `videos` first.
 
 ### SI-03.3 — S3-Compatible Storage Module and Presigned Multipart Service
 - **Status:** pending
