@@ -1,7 +1,7 @@
 # phase-03-videos — Progress
 
 **Status:** in_progress
-**SIs:** 6/8 completed
+**SIs:** 7/8 completed
 
 ### SI-03.1 — Dependencies, Configuration Namespaces, and Docker Infrastructure
 - **Status:** completed
@@ -34,9 +34,9 @@
 - **Observations:** Declared `GET /videos/my` before `GET /videos/:slug`, `@Public()` + `@SkipThrottle()` scoped strictly to public ready-video delivery routes, shared `pipeStorageStream` helper destroys upstream S3 streams on `close`, and `DomainExceptionFilter` sets `Content-Range: bytes */<total>` on 416 responses.
 
 ### SI-03.7 — Full Real-Infrastructure Video E2E Suite & OpenAPI Verification
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 64/64 passing (`test:e2e -- --runInBand`: 4/4 suites, 55/55 tests including `test/videos.e2e-spec.ts`; `openapi-export.integration-spec.ts`: 9/9 tests)
+- **Observations:** Verified end-to-end real Postgres + MinIO presigned PUT + Redis BullMQ + live `video-worker` + FFmpeg thumbnail/metadata + RFC 9110 `206` Range streaming + `416` invalid range + download + corrupt-payload `failed` retry flow + OpenAPI export.
 
 ### SI-03.8 — AI Documentation Sync, Architecture Diagram Update, and Definition of Done Audit
 - **Status:** pending
