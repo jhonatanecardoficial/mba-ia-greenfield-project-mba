@@ -1,0 +1,44 @@
+# phase-03-videos — Progress
+
+**Status:** pending
+**SIs:** 0/8 completed
+
+### SI-03.1 — Dependencies, Configuration Namespaces, and Docker Infrastructure
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
+
+### SI-03.2 — Video Entity, Status Enum, Slug Utility, Domain Exceptions, and Migration
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
+
+### SI-03.3 — S3-Compatible Storage Module and Presigned Multipart Service
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
+
+### SI-03.4 — BullMQ Processing Queue, FFmpeg Media Service, and Video Worker Container
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
+
+### SI-03.5 — Multipart Upload Lifecycle & Draft Pre-Registration
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
+
+### SI-03.6 — Video Queries, RFC 9110 Byte-Range Streaming, Download, and Thumbnail Delivery
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
+
+### SI-03.7 — Full Real-Infrastructure Video E2E Suite & OpenAPI Verification
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
+
+### SI-03.8 — AI Documentation Sync, Architecture Diagram Update, and Definition of Done Audit
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
