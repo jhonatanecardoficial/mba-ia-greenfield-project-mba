@@ -37,7 +37,7 @@ describe('VideosUploadService (unit)', () => {
     videoRepository = {
       exists: jest.fn(),
       create: jest.fn((v) => v as Video),
-      save: jest.fn(async (v) => v as Video),
+      save: jest.fn((v) => Promise.resolve(v as Video)),
       findOneBy: jest.fn(),
       update: jest.fn(),
       delete: jest.fn(),

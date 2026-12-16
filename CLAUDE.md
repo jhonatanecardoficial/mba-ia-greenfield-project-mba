@@ -19,12 +19,18 @@ This is a monorepo with two main areas:
 See `docs/diagrams/software-arch.mermaid` for the full diagram. Key containers:
 
 - **Frontend** (Next.js) → calls API via REST, streams from Object Storage
-- **API** (Nest.js) → business rules, auth, reads/writes DB, uploads to storage, publishes jobs to queue, sends emails
-- **Video Worker** (FFmpeg) → consumes jobs from queue, processes videos, updates DB and storage
+- **API** (Nest.js) → business rules, auth, reads/writes DB, orchestrates S3 multipart uploads and byte-range streaming, publishes jobs to queue, sends emails
+- **Video Worker** (Nest.js + FFmpeg) → consumes `video-processing` jobs from BullMQ/Redis (`src/worker.main.ts`), extracts metadata/thumbnails from MinIO/S3, updates DB and storage
 - **Database** (PostgreSQL) → users, channels, videos, comments, likes
 - **Object Storage** (S3/MinIO) → video files and thumbnails
-- **Message Queue** (TBD) → video processing job queue
+- **Message Queue** (Redis + BullMQ) → video processing job queue
 - **Email Service** (SMTP) → account confirmation and password recovery
+
+## Phase 03 Modules (Videos, Storage & Worker)
+
+- `nestjs-project/src/storage/` — `StorageModule` and `StorageService` (AWS SDK v3 S3/MinIO multipart uploads, dual internal/public presigning clients, range streaming, buffer PUT/DELETE)
+- `nestjs-project/src/videos/` — `VideosModule`, `Video` entity (`videos` table linked to `channels`), `VideosUploadService`, `VideosService`, `VideosController`, `FfmpegService`, `VideoProcessingProducer`, and `VideoProcessingProcessor`
+- `nestjs-project/src/worker.main.ts` & `nestjs-project/src/worker-app.module.ts` — standalone BullMQ worker `ApplicationContext` running in the `video-worker` container
 
 ## Docker Networking
 

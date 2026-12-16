@@ -1,7 +1,7 @@
 # phase-03-videos — Progress
 
-**Status:** in_progress
-**SIs:** 7/8 completed
+**Status:** completed
+**SIs:** 8/8 completed
 
 ### SI-03.1 — Dependencies, Configuration Namespaces, and Docker Infrastructure
 - **Status:** completed
@@ -39,6 +39,6 @@
 - **Observations:** Verified end-to-end real Postgres + MinIO presigned PUT + Redis BullMQ + live `video-worker` + FFmpeg thumbnail/metadata + RFC 9110 `206` Range streaming + `416` invalid range + download + corrupt-payload `failed` retry flow + OpenAPI export.
 
 ### SI-03.8 — AI Documentation Sync, Architecture Diagram Update, and Definition of Done Audit
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** Full Definition of Done passing inside `nestjs-api`: `npm run lint` (0 errors/warnings), `npx tsc --noEmit` (exit 0), `npm run build` (exit 0), `npm run migration:run` (up to date), `npm test -- --runInBand` (37/37 suites, 209/209 tests), `npm run test:e2e -- --runInBand` (4/4 suites, 55/55 tests)
+- **Observations:** Updated `docs/diagrams/software-arch.mermaid` (`Redis + BullMQ`), `CLAUDE.md`, `AGENTS.md`, `nestjs-project/CLAUDE.md`, and `nestjs-project/AGENTS.md` to match the implemented Phase 03 modules, endpoints, worker entrypoint, and Compose services.
